@@ -163,7 +163,7 @@ article ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:g
 </div></section>
 
 <style>
-.tabs{display:inline-flex;background:var(--alt);border-radius:99px;padding:4px;gap:4px;margin-top:28px}
+.tabs{display:inline-flex;flex-wrap:wrap;justify-content:center;background:var(--alt);border-radius:24px;padding:4px;gap:4px;margin-top:28px}
 .tabs button{font:inherit;font-size:15px;min-height:40px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
 .tabs button:focus-visible,.chips button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -190,22 +190,63 @@ article ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:g
 .kpis .range{grid-column:1/-1;background:var(--acc)}
 .kpis .range strong,.kpis .range span{color:#fff}
 @media(max-width:820px){.vw{grid-template-columns:minmax(0,1fr)}}
+.br{display:grid;gap:14px}
+.brow{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:15px}
+.trk{position:relative;height:28px;border-radius:99px;background:var(--alt)}
+.trk i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--mute);opacity:.55}
+.trk i.us{width:20px;height:20px;margin:-10px 0 0 -10px;background:var(--acc);opacity:1;box-shadow:0 0 0 3px var(--bg)}
+.brow b{text-align:right;color:var(--acc)}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--mute);opacity:.55}
+.leg .u::before{background:var(--acc);opacity:1}
+.hl{background:var(--alt);border-radius:18px;padding:16px 18px;margin-top:18px;font-size:16px}
+.tu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.tuc{background:var(--alt);border-radius:18px;padding:18px}
+.tuc label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.tuc input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.big2{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:12px}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chs span{background:var(--acc);color:#fff;border-radius:99px;padding:4px 12px;font-size:14px}
+.rbar{display:grid;grid-template-columns:24px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.rbar s{display:block;height:22px;border-radius:6px;background:var(--line);text-decoration:none}
+.rbar s.on{background:var(--acc)}
+@media(max-width:820px){.tu{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:104px minmax(0,1fr) 36px;font-size:14px}}
 </style>
 <section class="band" id="samples"><div class="wrap c">
  <p class="kick">More samples</p><h2 class="h2">Tools I build and use.</h2>
  <div class="tabs" role="tablist">
   <button role="tab" id="t-cat" aria-controls="p-cat" aria-selected="true">Range catalog</button>
   <button role="tab" id="t-vw" aria-controls="p-vw" aria-selected="false" tabindex="-1">Price sensitivity</button>
+  <button role="tab" id="t-br" aria-controls="p-br" aria-selected="false" tabindex="-1">Brand rating</button>
+  <button role="tab" id="t-tu" aria-controls="p-tu" aria-selected="false" tabindex="-1">TURF reach</button>
  </div>
  <div class="pane" id="p-cat" role="tabpanel" aria-labelledby="t-cat">
-  <p>A range catalog grouped by customer decision tree, the kind I generate from master data each month. Sample data.</p>
+  <p>A range catalog grouped by customer decision tree, the kind I generate from master data each month. Shown here with cars as a neutral example. Sample data.</p>
   <div class="chips" id="cdt"></div>
   <div class="pgrid" id="pgrid"></div>
   <p class="note" id="psum" style="margin-top:14px"></p>
  </div>
  <div class="pane" id="p-vw" role="tabpanel" aria-labelledby="t-vw" hidden>
-  <p>Van Westendorp price sensitivity for a mid-tier shower head, 300 respondents. Where the four curves cross gives the acceptable range. Sample data.</p>
+  <p>Van Westendorp price sensitivity for a new compact city car, 300 respondents. Where the four curves cross gives the acceptable range. Sample data, prices in million rupiah.</p>
   <div class="vw"><svg id="vwc" role="img" aria-label="Four price sensitivity curves with their crossing points"></svg><div class="kpis" id="kpis"></div></div>
+ </div>
+ <div class="pane" id="p-br" role="tabpanel" aria-labelledby="t-br" hidden>
+  <p>Brand rating from a consumer survey: share of buyers who agree each brand fits a statement. Our brand is highlighted against four competitors. Sample data, 500 respondents.</p>
+  <div class="br" id="br"></div>
+  <div class="leg"><span class="u">Brand A (ours)</span><span>Competitors B to E</span></div>
+  <div class="hl" id="brhl"></div>
+ </div>
+ <div class="pane" id="p-tu" role="tabpanel" aria-labelledby="t-tu" hidden>
+  <p>TURF analysis on source of awareness: which mix of channels reaches the most buyers without paying twice for the same people. Sample data, 400 respondents.</p>
+  <div class="tu">
+   <div class="tuc">
+    <label for="tk"><span>Channels in the plan</span><b id="tkv">3</b></label>
+    <input type="range" id="tk" min="1" max="5" step="1" value="3">
+    <div class="big2" id="treach"></div><span class="note">of buyers reached at least once</span>
+    <div class="chs" id="tch"></div>
+   </div>
+   <div class="tuc"><b style="font-size:15px">Best reach by number of channels</b><div id="tbars" style="margin-top:8px"></div><p class="note" style="margin:8px 0 0" id="tnote"></p></div>
+  </div>
  </div>
 </div></section>
 
@@ -220,7 +261,7 @@ article ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:g
 <section class="band tk" id="toolkit"><div class="wrap">
  <div class="c"><p class="kick">Toolkit</p><h2 class="h2">Method, tools, domain.</h2></div>
  <div class="tgrid">
-  <div><h3>Methods</h3><ul><li>SKU productivity and rationalization</li><li>Customer decision trees</li><li>Van Westendorp and conjoint</li><li>Competitive price monitoring</li></ul></div>
+  <div><h3>Methods</h3><ul><li>SKU productivity and rationalization</li><li>Customer decision trees</li><li>Van Westendorp and conjoint</li><li>Brand rating and TURF reach</li><li>Competitive price monitoring</li></ul></div>
   <div><h3>Tools</h3><ul><li>Python automation and scraping</li><li>Excel and data modelling</li><li>Automated decks with PptxGenJS</li><li>BSc Statistics, Universitas Indonesia</li></ul></div>
   <div><h3>Domains</h3><ul><li>Home improvement retail</li><li>FMCG consumer insights</li><li>Category and assortment strategy</li><li>Executive storytelling</li></ul></div>
  </div>
@@ -261,7 +302,7 @@ sh.innerHTML=g;
 
 const cases=[
  {tag:"Mix management",t:"Cut XX% of SKUs while holding category sales",p:"Which SKUs earn their space, and which only tie up stock?",how:["Scored each SKU on sales, margin and space","Checked shopper switching with decision trees","Set keep, review and delist rules"],res:[["XX%","SKUs delisted"],["X","Sales index, base 100"]]},
- {tag:"Category management",t:"Built customer decision trees for four categories",p:"Plumbing, Bathroom Accessories, PLBM and Ladders, mapped the way shoppers choose.",how:["Need, type, size, then price tier","One taxonomy for buying and planning","Linked to gap analysis and range reviews"],res:[["4","Category trees"],["X","Teams using it"]]},
+ {tag:"Category management",t:"Built customer decision trees across categories",p:"Several categories, mapped the way shoppers actually choose.",how:["Need, type, size, then price tier","One taxonomy for buying and planning","Linked to gap analysis and range reviews"],res:[["XX","Category trees"],["XX","Teams using it"]]},
  {tag:"Pricing",t:"Found the price shoppers accept, before launch",p:"Consumer insights studies for FMCG clients at NielsenIQ.",how:["Van Westendorp for the acceptable range","Conjoint to weigh price against pack","Clear recommendations to client leaders"],res:[["X","Pricing studies"],["4+","Years at NielsenIQ"]]}
 ];
 document.getElementById("bento").innerHTML=cases.map(c=>`<article><small>${esc(c.tag)}</small><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p><ul>${c.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><div class="res">${c.res.map(r=>`<div><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join("")}</div></article>`).join("");
@@ -293,17 +334,17 @@ function show(t){tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",
 tabs.forEach((b,i)=>{b.addEventListener("click",()=>show(b));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n)}})});
 
 const prods=[
- ["Single-lever basin mixer","Basin","Brand A","Mid",489,"Core",124],["Pillar basin tap","Basin","Brand B","Entry",159,"Core",141],["Tall vessel basin mixer","Basin","Brand C","Premium",1290,"Review",62],["Sensor basin tap","Basin","Brand A","Premium",1850,"Delist",21],
- ["Pull-out kitchen mixer","Kitchen","Brand C","Premium",1490,"Core",108],["Swivel kitchen tap","Kitchen","Brand B","Entry",189,"Core",132],["Wall kitchen tap","Kitchen","Brand A","Mid",329,"Review",74],["Twin-handle kitchen mixer","Kitchen","Brand B","Mid",449,"Delist",33],
- ["Rain shower set","Shower","Brand C","Premium",2390,"Core",96],["Hand shower, 3 modes","Shower","Brand B","Entry",129,"Core",152],["Shower column with mixer","Shower","Brand A","Mid",1190,"Review",68],["Bidet spray","Shower","Brand B","Entry",89,"Core",165]
+ ["City hatchback 1.2","City","Brand A","Entry",189,"Core",141],["City hatchback 1.5 CVT","City","Brand B","Mid",249,"Core",124],["City hatchback turbo","City","Brand C","Premium",339,"Review",62],["City sedan 1.5","City","Brand A","Mid",289,"Delist",21],
+ ["Compact SUV 1.5","SUV","Brand B","Entry",289,"Core",132],["Compact SUV hybrid","SUV","Brand C","Premium",469,"Core",108],["7-seat SUV 1.5","SUV","Brand A","Mid",359,"Review",74],["Crossover coupe","SUV","Brand B","Premium",519,"Delist",33],
+ ["Mini EV","EV","Brand A","Entry",199,"Core",152],["Compact EV","EV","Brand C","Mid",429,"Core",96],["EV SUV long range","EV","Brand B","Premium",699,"Review",68],["EV sedan","EV","Brand C","Premium",789,"Core",101]
 ];
-const icon=c=>c==="Basin"?'<path d="M60 70h80v8H60z" fill="var(--mute)"/><path d="M95 70V36h26v10h-16v24z" fill="var(--acc)"/><path d="M60 78q40 22 80 0" fill="none" stroke="var(--mute)" stroke-width="3"/>':c==="Kitchen"?'<path d="M92 80V30q0-10 10-10h20q10 0 10 10v14h-8V30h-24v50z" fill="var(--acc)"/><rect x="80" y="78" width="32" height="8" rx="2" fill="var(--mute)"/>':'<circle cx="100" cy="36" r="16" fill="var(--acc)"/><rect x="96" y="52" width="8" height="32" rx="2" fill="var(--mute)"/>';
+const icon=c=>{const body=c==="City"?'<path d="M40 70q4-22 30-26l18-14h34l20 16q26 4 28 24z" fill="var(--mute)"/>':c==="SUV"?'<path d="M36 70V50q2-8 12-10l14-16h62l16 16q20 2 22 12v18z" fill="var(--mute)"/>':'<path d="M38 70q6-20 34-24l18-14h30l22 16q24 4 22 22z" fill="var(--acc)"/>';return body+'<circle cx="70" cy="72" r="10" fill="var(--ink)"/><circle cx="135" cy="72" r="10" fill="var(--ink)"/>'};
 let cdt="All";
 const chipsEl=document.getElementById("cdt");
-chipsEl.innerHTML=["All","Basin","Kitchen","Shower"].map(c=>`<button type="button" aria-pressed="${c==="All"}" data-c="${c}">${c==="All"?"All faucets":c}</button>`).join("");
+chipsEl.innerHTML=["All","City","SUV","EV"].map(c=>`<button type="button" aria-pressed="${c==="All"}" data-c="${c}">${c==="All"?"All cars":c==="City"?"City cars":c}</button>`).join("");
 function renderCat(){
  const list=prods.filter(p=>cdt==="All"||p[1]===cdt);
- document.getElementById("pgrid").innerHTML=list.map(p=>`<div class="prod"><svg viewBox="0 0 200 100" aria-hidden="true">${icon(p[1])}</svg><b>${esc(p[0])}</b><span class="m">${esc(p[2])} · ${esc(p[3])} · Rp ${p[4].toLocaleString("id-ID")}k</span><span class="m">Rate of sale index ${p[6]}</span><span class="st ${p[5]}">${p[5]}</span></div>`).join("");
+ document.getElementById("pgrid").innerHTML=list.map(p=>`<div class="prod"><svg viewBox="0 0 200 100" aria-hidden="true">${icon(p[1])}</svg><b>${esc(p[0])}</b><span class="m">${esc(p[2])} · ${esc(p[3])} · Rp ${p[4].toLocaleString("id-ID")} jt</span><span class="m">Rate of sale index ${p[6]}</span><span class="st ${p[5]}">${p[5]}</span></div>`).join("");
  const n=s=>list.filter(p=>p[5]===s).length;
  document.getElementById("psum").textContent=`${list.length} SKUs: ${n("Core")} core, ${n("Review")} under review, ${n("Delist")} to delist.`;
  chipsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cdt));
@@ -312,28 +353,46 @@ chipsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cd
 renderCat();
 
 const L=(p,m,s)=>1/(1+Math.exp(-(p-m)/s));
-const curves=[{n:"Too cheap",f:p=>1-L(p,55,9),c:"var(--mute)",d:"5 4"},{n:"Cheap",f:p=>1-L(p,80,12),c:"var(--ink)",d:""},{n:"Expensive",f:p=>L(p,105,12),c:"var(--acc)",d:""},{n:"Too expensive",f:p=>L(p,135,12),c:"var(--acc)",d:"5 4"}];
-const cross=(f,h)=>{for(let p=30;p<180;p+=0.1){if((f(p)-h(p))*(f(p+0.1)-h(p+0.1))<=0)return p}return 0};
+const curves=[{n:"Too cheap",f:p=>1-L(p,170,14),c:"var(--mute)",d:"5 4"},{n:"Cheap",f:p=>1-L(p,215,18),c:"var(--ink)",d:""},{n:"Expensive",f:p=>L(p,255,18),c:"var(--acc)",d:""},{n:"Too expensive",f:p=>L(p,300,18),c:"var(--acc)",d:"5 4"}];
+const cross=(f,h)=>{for(let p=120;p<380;p+=0.1){if((f(p)-h(p))*(f(p+0.1)-h(p+0.1))<=0)return p}return 0};
 const tc=curves[0].f,ch=curves[1].f,ex=curves[2].f,te=curves[3].f;
 const pts={PMC:cross(tc,p=>1-ch(p)),OPP:cross(tc,te),IPP:cross(ch,ex),PME:cross(te,p=>1-ex(p))};
-const rp=v=>"Rp "+Math.round(v)+"k";
+const rp=v=>"Rp "+Math.round(v)+" jt";
 document.getElementById("kpis").innerHTML=`<div class="range"><strong>${rp(pts.PMC)} to ${rp(pts.PME)}</strong><span>Acceptable price range</span></div><div><strong>${rp(pts.OPP)}</strong><span>Optimal price point</span></div><div><strong>${rp(pts.IPP)}</strong><span>Indifference price point</span></div>`;
 const svg=document.getElementById("vwc");
 function drawVW(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
- const m={l:44,r:14,t:16,b:66},x0=30,x1=180;
+ const m={l:44,r:14,t:16,b:66},x0=120,x1=380;
  const X=p=>m.l+(p-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(1-v)*(H-m.t-m.b);
  let s=`<g font-size="12" fill="var(--mute)">`;
  [0,.5,1].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`);
- const step=W<480?50:25;
- for(let p=50;p<=175;p+=step)s+=`<text x="${X(p)}" y="${H-m.b+16}" text-anchor="middle">${p}k</text>`;
+ const step=W<480?100:50;
+ for(let p=150;p<=350;p+=step)s+=`<text x="${X(p)}" y="${H-m.b+16}" text-anchor="middle">${p}</text>`;
  s+=`</g><rect x="${X(pts.PMC)}" y="${m.t}" width="${X(pts.PME)-X(pts.PMC)}" height="${H-m.t-m.b}" fill="var(--acc)" opacity=".08"/>`;
- curves.forEach(c=>{let d="";for(let p=x0;p<=x1;p+=1)d+=(p===x0?"M":"L")+X(p).toFixed(1)+" "+Y(c.f(p)).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="2.5" stroke-dasharray="${c.d}"/>`});
+ curves.forEach(c=>{let d="";for(let p=x0;p<=x1;p+=2)d+=(p===x0?"M":"L")+X(p).toFixed(1)+" "+Y(c.f(p)).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="2.5" stroke-dasharray="${c.d}"/>`});
  [[pts.OPP,tc],[pts.IPP,ch]].forEach(q=>s+=`<circle cx="${X(q[0])}" cy="${Y(q[1](q[0]))}" r="4.5" fill="var(--ink)"/>`);
  s+=curves.map((c,i)=>{const lx=m.l+(i%2)*(W-m.l)/2,ly=H-30+(i>1?18:0);return `<line x1="${lx}" x2="${lx+22}" y1="${ly}" y2="${ly}" stroke="${c.c}" stroke-width="2.5" stroke-dasharray="${c.d}"/><text x="${lx+28}" y="${ly+4}" font-size="12" fill="var(--ink)">${c.n}</text>`}).join("");
  svg.innerHTML=s;
 }
 const ro2=new ResizeObserver(drawVW);ro2.observe(svg);
+const attrs=[["Reliable",[72,78,65,58,61]],["Good value",[81,62,70,55,66]],["Modern design",[54,71,68,74,49]],["Easy to service",[77,64,59,52,60]],["A brand I trust",[69,75,63,57,58]]];
+document.getElementById("br").innerHTML=attrs.map(a=>`<div class="brow"><span>${a[0]}</span><span class="trk">${a[1].map((v,i)=>`<i class="${i?"":"us"}" style="left:${v}%" title="Brand ${"ABCDE"[i]}: ${v}%"></i>`).join("")}</span><b>${a[1][0]}%</b></div>`).join("");
+const lead=attrs.filter(a=>a[1][0]===Math.max(...a[1])).map(a=>a[0].toLowerCase());
+const lag=attrs.reduce((w,a)=>{const g=Math.max(...a[1])-a[1][0];return g>w[1]?[a[0].toLowerCase(),g]:w},["",0]);
+document.getElementById("brhl").innerHTML=`<b>So what:</b> Brand A leads on ${lead.join(" and ")}, and trails the best competitor by ${lag[1]} points on ${lag[0]}. Lead with value and service in the message, and fix design in the next range refresh.`;
+
+const chans=["TV","YouTube","Instagram","TikTok","Dealer visit","Friends and family","Online search"];
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+const resp=[];for(let r=0;r<400;r++){const young=rnd()<.5;const p=[young?.30:.60,young?.48:.28,young?.50:.16,young?.52:.08,.22,.35,young?.34:.22];resp.push(p.map(x=>rnd()<x))}
+const reachOf=c=>{let n=0;for(const r of resp){if(c.some(i=>r[i]))n++}return n/resp.length};
+const best=[];
+const combos=(k,start=0,cur=[])=>{if(cur.length===k){const v=reachOf(cur);if(!best[k]||v>best[k].v)best[k]={c:cur.slice(),v};return}for(let i=start;i<chans.length;i++){cur.push(i);combos(k,i+1,cur);cur.pop()}};
+for(let k=1;k<=5;k++)combos(k);
+const tk=document.getElementById("tk");
+function renderTurf(){const k=+tk.value;document.getElementById("tkv").textContent=k;document.getElementById("treach").textContent=Math.round(best[k].v*100)+"%";document.getElementById("tch").innerHTML=best[k].c.map(i=>`<span>${chans[i]}</span>`).join("");
+ document.getElementById("tbars").innerHTML=[1,2,3,4,5].map(n=>`<div class="rbar"><span>${n}</span><s class="${n===k?"on":""}" style="width:${Math.round(best[n].v*100)}%"></s><span>${Math.round(best[n].v*100)}%</span></div>`).join("");
+ const g=k<5?Math.round((best[k+1].v-best[k].v)*100):0;document.getElementById("tnote").textContent=k<5?`Adding one more channel adds only ${g} points of reach.`:"Past this point each channel adds little new reach.";}
+tk.addEventListener("input",renderTurf);renderTurf();
 }
 </script>
 </body>
