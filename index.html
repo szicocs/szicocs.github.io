@@ -173,6 +173,12 @@ article ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:g
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .chips button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cdtf{display:grid;gap:10px;margin-bottom:18px}
+.cdtr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cdtr>b{font-size:13px;font-weight:600;min-width:150px;color:var(--mute)}
+.cdtr>b em{font-style:normal;color:var(--acc)}
+.path{font-size:12px;color:var(--acc);font-weight:600}
+@media(max-width:600px){.cdtr>b{min-width:100%}}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .prod{background:var(--alt);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .prod svg{width:100%;height:100px;background:var(--card);border-radius:12px}
@@ -221,8 +227,8 @@ article ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:g
   <button role="tab" id="t-tu" aria-controls="p-tu" aria-selected="false" tabindex="-1">TURF reach</button>
  </div>
  <div class="pane" id="p-cat" role="tabpanel" aria-labelledby="t-cat">
-  <p>A range catalog grouped by customer decision tree, the kind I generate from master data each month. Shown here with cars as a neutral example. Sample data.</p>
-  <div class="chips" id="cdt"></div>
+  <p>A range catalog built on a customer decision tree, the kind I generate from master data each month. Shoppers pick a need first (CDT1), then a body type (CDT2), then a powertrain (CDT3). Shown with cars as a neutral example. Sample data.</p>
+  <div class="cdtf" id="cdtf"></div>
   <div class="pgrid" id="pgrid"></div>
   <p class="note" id="psum" style="margin-top:14px"></p>
  </div>
@@ -261,7 +267,7 @@ article ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:g
 <section class="band tk" id="toolkit"><div class="wrap">
  <div class="c"><p class="kick">Toolkit</p><h2 class="h2">Method, tools, domain.</h2></div>
  <div class="tgrid">
-  <div><h3>Methods</h3><ul><li>SKU productivity and rationalization</li><li>Customer decision trees</li><li>Van Westendorp and conjoint</li><li>Brand rating and TURF reach</li><li>Competitive price monitoring</li></ul></div>
+  <div><h3>Methods</h3><ul><li>SKU productivity and rationalization</li><li>Customer decision trees (CDT1 to CDT3)</li><li>Van Westendorp and conjoint</li><li>Brand rating and TURF reach</li><li>Competitive price monitoring</li></ul></div>
   <div><h3>Tools</h3><ul><li>Python automation and scraping</li><li>Excel and data modelling</li><li>Automated decks with PptxGenJS</li><li>BSc Statistics, Universitas Indonesia</li></ul></div>
   <div><h3>Domains</h3><ul><li>Home improvement retail</li><li>FMCG consumer insights</li><li>Category and assortment strategy</li><li>Executive storytelling</li></ul></div>
  </div>
@@ -334,22 +340,33 @@ function show(t){tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",
 tabs.forEach((b,i)=>{b.addEventListener("click",()=>show(b));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n)}})});
 
 const prods=[
- ["City hatchback 1.2","City","Brand A","Entry",189,"Core",141],["City hatchback 1.5 CVT","City","Brand B","Mid",249,"Core",124],["City hatchback turbo","City","Brand C","Premium",339,"Review",62],["City sedan 1.5","City","Brand A","Mid",289,"Delist",21],
- ["Compact SUV 1.5","SUV","Brand B","Entry",289,"Core",132],["Compact SUV hybrid","SUV","Brand C","Premium",469,"Core",108],["7-seat SUV 1.5","SUV","Brand A","Mid",359,"Review",74],["Crossover coupe","SUV","Brand B","Premium",519,"Delist",33],
- ["Mini EV","EV","Brand A","Entry",199,"Core",152],["Compact EV","EV","Brand C","Mid",429,"Core",96],["EV SUV long range","EV","Brand B","Premium",699,"Review",68],["EV sedan","EV","Brand C","Premium",789,"Core",101]
+ ["City hatchback 1.2","City commute","Hatchback","Petrol","Brand A","Entry",189,"Core",141],
+ ["City hatchback 1.5 CVT","City commute","Hatchback","Petrol","Brand B","Mid",249,"Core",124],
+ ["Mini EV","City commute","Hatchback","EV","Brand A","Entry",199,"Core",152],
+ ["City sedan 1.5","City commute","Sedan","Petrol","Brand C","Mid",289,"Delist",21],
+ ["Compact EV sedan","City commute","Sedan","EV","Brand C","Premium",429,"Review",68],
+ ["7-seat MPV 1.5","Family","MPV","Petrol","Brand B","Mid",299,"Core",138],
+ ["MPV hybrid","Family","MPV","Hybrid","Brand A","Premium",489,"Review",74],
+ ["7-seat SUV 1.5","Family","SUV","Petrol","Brand A","Mid",359,"Core",108],
+ ["EV SUV long range","Family","SUV","EV","Brand B","Premium",699,"Review",62],
+ ["Compact SUV 1.5","Adventure","SUV","Petrol","Brand B","Entry",289,"Core",132],
+ ["Compact SUV hybrid","Adventure","SUV","Hybrid","Brand C","Premium",469,"Core",101],
+ ["Crossover coupe","Adventure","Crossover","Petrol","Brand B","Premium",519,"Delist",33]
 ];
-const icon=c=>{const body=c==="City"?'<path d="M40 70q4-22 30-26l18-14h34l20 16q26 4 28 24z" fill="var(--mute)"/>':c==="SUV"?'<path d="M36 70V50q2-8 12-10l14-16h62l16 16q20 2 22 12v18z" fill="var(--mute)"/>':'<path d="M38 70q6-20 34-24l18-14h30l22 16q24 4 22 22z" fill="var(--acc)"/>';return body+'<circle cx="70" cy="72" r="10" fill="var(--ink)"/><circle cx="135" cy="72" r="10" fill="var(--ink)"/>'};
-let cdt="All";
-const chipsEl=document.getElementById("cdt");
-chipsEl.innerHTML=["All","City","SUV","EV"].map(c=>`<button type="button" aria-pressed="${c==="All"}" data-c="${c}">${c==="All"?"All cars":c==="City"?"City cars":c}</button>`).join("");
+const shapes={Hatchback:'<path d="M44 70q2-20 24-24l20-16h30l18 18q22 2 24 22z"/>',Sedan:'<path d="M34 70q2-14 22-18l22-18h40l20 16q26 2 28 20z"/>',MPV:'<path d="M40 70V44q2-14 16-16h66l18 18q18 4 20 24z"/>',SUV:'<path d="M36 70V50q2-8 12-10l14-16h62l16 16q20 2 22 12v18z"/>',Crossover:'<path d="M38 70q6-20 34-24l18-14h30l22 16q24 4 22 22z"/>'};
+const icon=p=>`<g fill="${p[3]==="EV"?"var(--acc)":p[3]==="Hybrid"?"var(--ink)":"var(--mute)"}" opacity="${p[3]==="Petrol"?.7:1}">${shapes[p[2]]}</g><circle cx="70" cy="72" r="10" fill="var(--ink)"/><circle cx="135" cy="72" r="10" fill="var(--ink)"/>`;
+const sel=["All","All","All"];
+const lv=[["CDT1","Need"],["CDT2","Body type"],["CDT3","Powertrain"]];
+const cdtf=document.getElementById("cdtf");
+const match=(p,upTo)=>sel.slice(0,upTo).every((v,i)=>v==="All"||p[i+1]===v);
 function renderCat(){
- const list=prods.filter(p=>cdt==="All"||p[1]===cdt);
- document.getElementById("pgrid").innerHTML=list.map(p=>`<div class="prod"><svg viewBox="0 0 200 100" aria-hidden="true">${icon(p[1])}</svg><b>${esc(p[0])}</b><span class="m">${esc(p[2])} · ${esc(p[3])} · Rp ${p[4].toLocaleString("id-ID")} jt</span><span class="m">Rate of sale index ${p[6]}</span><span class="st ${p[5]}">${p[5]}</span></div>`).join("");
- const n=s=>list.filter(p=>p[5]===s).length;
+ cdtf.innerHTML=lv.map((l,i)=>{const opts=[...new Set(prods.filter(p=>match(p,i)).map(p=>p[i+1]))];return `<div class="cdtr"><b><em>${l[0]}</em> · ${l[1]}</b>${["All",...opts].map(o=>`<span class="chips" style="margin:0"><button type="button" data-l="${i}" data-v="${o}" aria-pressed="${sel[i]===o}">${o}</button></span>`).join("")}</div>`}).join("");
+ const list=prods.filter(p=>match(p,3));
+ document.getElementById("pgrid").innerHTML=list.map(p=>`<div class="prod"><svg viewBox="0 0 200 100" aria-hidden="true">${icon(p)}</svg><span class="path">${esc(p[1])} › ${esc(p[2])} › ${esc(p[3])}</span><b>${esc(p[0])}</b><span class="m">${esc(p[4])} · ${esc(p[5])} · Rp ${p[6].toLocaleString("id-ID")} jt</span><span class="m">Rate of sale index ${p[8]}</span><span class="st ${p[7]}">${p[7]}</span></div>`).join("");
+ const n=s=>list.filter(p=>p[7]===s).length;
  document.getElementById("psum").textContent=`${list.length} SKUs: ${n("Core")} core, ${n("Review")} under review, ${n("Delist")} to delist.`;
- chipsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cdt));
 }
-chipsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cdt=b.dataset.c;renderCat()}});
+cdtf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.l;sel[i]=b.dataset.v;for(let j=i+1;j<3;j++)sel[j]="All";renderCat()});
 renderCat();
 
 const L=(p,m,s)=>1/(1+Math.exp(-(p-m)/s));
