@@ -3,238 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zico portfolio</title>
-<meta name="claude:search" content="A one-page personal portfolio website for an assortment and pricing analyst, in warm gray and beige. It shows a positioning headline, case studies, and tabbed interactive demos with sample data: a filterable product catalog, a Van Westendorp price sensitivity chart and a new store category review. Also a toolkit and contact details, like a consulting-style personal CV site.">
+<title>Samuel Zico C. portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an assortment and pricing analyst, in a clean Apple-like style with a black hero, large type and white sections. It walks through a store range curation story: how data was gathered, what was observed, seasonal demand outside the store, and the recommendation, with sample charts. It also has case studies, a product catalog and a Van Westendorp pricing demo, a toolkit and contact details.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3eee6,#1f1e1c);--ink:light-dark(#2e2d2b,#ede6da);--mute:light-dark(#6e6a63,#a8a196);--panel:light-dark(#e7dfd2,#2a2826);--card:light-dark(#fbf8f3,#262422);--line:light-dark(#d6ccbc,#3a3733);--acc:light-dark(#4a4844,#d8c9ae);--sand:light-dark(#b39c74,#c9b48c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#161617);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--acc:light-dark(#0071e3,#2997ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
-a{color:inherit}
-.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.x{color:var(--sand)}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.07}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.band{padding:clamp(56px,9vw,120px) max(5vw,20px)}
+.wrap{max-width:1080px;margin:0 auto}
+.c{text-align:center}
+.kick{font-size:17px;font-weight:600;color:var(--acc);margin:0 0 10px}
+.h2{font-size:clamp(34px,5vw,52px)}
+.lead{font-size:clamp(19px,2.2vw,22px);color:var(--mute);max-width:36em;margin:18px auto 0;line-height:1.45}
+.note{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-nav b{font-weight:600;font-size:19px;margin-right:auto}
-nav a{text-decoration:none;font-size:15px;padding:10px 2px}
-nav a:hover,nav a:focus-visible{color:var(--sand)}
+nav{position:sticky;top:0;z-index:9;background:light-dark(rgba(255,255,255,.8),rgba(22,22,23,.8));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:0 max(5vw,20px);min-height:52px;flex-wrap:wrap}
+nav b{font-weight:600;font-size:17px;margin-right:auto;letter-spacing:-.01em}
+nav a{color:var(--ink);font-size:14px;opacity:.85;padding:12px 0}
+nav a:hover{opacity:1;text-decoration:none}
 </style>
-<nav><div class="wrap"><b>Zico Christopher</b><a href="#cases">Case studies</a><a href="#demos">Work samples</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Samuel Zico C.</b><a href="#story">Work</a><a href="#cases">Case studies</a><a href="#samples">Samples</a><a href="#contact">Contact</a></div></nav>
 
 <style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero p{font-size:17px;color:var(--mute);max-width:34em;margin:18px 0 0}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
-.figs div{border-top:2px solid var(--ink);padding-top:10px}
-.figs strong{display:block;font-weight:600;font-size:clamp(28px,3.4vw,38px);line-height:1}
-.figs span{font-size:14px;color:var(--mute)}
-.shelf{width:100%;height:auto;display:block;border-radius:4px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero{background:#000;color:#f5f5f7;text-align:center;padding-bottom:0}
+.hero h1{font-size:clamp(40px,6.4vw,52px);max-width:15em;margin:0 auto}
+.hero .lead{color:#a1a1a6}
+.cta{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:19px}
+.cta a{color:#2997ff;padding:10px 0}
+.hero svg{display:block;width:100%;max-width:1080px;height:auto;margin:48px auto 0}
 </style>
 <header class="band hero"><div class="wrap">
- <div>
-  <h1>Assortment and pricing analyst who has worked both sides of the shelf.</h1>
-  <p>Four years reading the shopper for brands at NielsenIQ. Now deciding what earns a place on the shelf as Assortment Optimization Strategist at AZKO, part of Kawan Lama Group. I build the decision systems behind category growth.</p>
-  <div class="figs">
-   <div><strong>4+ yrs</strong><span>Consumer insights, NielsenIQ</span></div>
-   <div><strong>5</strong><span>Departments optimized at AZKO</span></div>
-   <div><strong class="x">X%</strong><span>SKUs rationalized</span></div>
-  </div>
-  <p class="note">X marks a figure still to be filled in. All business data on this page is anonymized and indexed.</p>
- </div>
- <svg class="shelf" viewBox="0 0 560 440" role="img" aria-labelledby="st">
-  <title id="st">A retail shelf seen from the supplier side and the retailer side</title>
-  <rect x="0" y="0" width="560" height="440" fill="var(--panel)"/>
-  <rect x="279" y="20" width="2" height="400" fill="var(--ink)" opacity=".2"/>
-  <text x="140" y="44" text-anchor="middle" font-size="15" fill="var(--mute)">Supplier view</text>
-  <text x="420" y="44" text-anchor="middle" font-size="15" fill="var(--mute)">Retailer view</text>
-  <g fill="var(--acc)"><rect x="20" y="150" width="520" height="8"/><rect x="20" y="270" width="520" height="8"/><rect x="20" y="390" width="520" height="8"/></g>
-  <g id="row1"></g><g id="row2"></g><g id="row3"></g>
-  <text x="420" y="425" text-anchor="middle" font-size="13" fill="var(--mute)">Dashed: delisted SKUs</text>
+ <h1>Assortment and pricing, from both sides of the shelf.</h1>
+ <p class="lead">Four years reading shoppers for brands at NielsenIQ. Now deciding what earns a place on the shelf as Assortment Optimization Strategist at AZKO.</p>
+ <div class="cta"><a href="#story">See how I work ›</a><a href="#contact">Get in touch ›</a></div>
+ <svg viewBox="0 0 1000 400" role="img" aria-label="A lit retail shelf, most products in gray and a curated few highlighted in blue">
+  <defs>
+   <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2d"/><stop offset="1" stop-color="#000"/></linearGradient>
+   <linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#0060c7"/></linearGradient>
+  </defs>
+  <rect x="140" y="20" width="720" height="380" rx="18" fill="url(#gl)"/>
+  <g id="shelves"></g>
  </svg>
 </div></header>
 
 <style>
-.cases{background:var(--panel)}
-.cases h2,.demos h2,.tk h2{font-size:clamp(28px,3.8vw,40px);max-width:20em}
-.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-article{background:var(--card);padding:24px;display:flex;flex-direction:column;gap:12px;border-radius:6px}
-article small{font-size:13px;color:var(--sand);font-weight:600}
-article h3{font-size:22px}
-article dl{margin:0;display:grid;gap:10px}
-article dt{font-size:13px;color:var(--mute)}
-article dd{margin:0;font-size:15px}
-article ul{margin:0;padding-left:18px;font-size:15px}
-.res{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
-.res strong{display:block;font-weight:600;font-size:28px;line-height:1}
+.stats{background:var(--alt)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:center}
+.sgrid strong{display:block;font-size:clamp(40px,5.5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.sgrid span{display:block;color:var(--mute);margin-top:8px;font-size:15px}
+.sgrid .x{color:var(--acc)}
+@media(max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band stats" style="padding-block:56px"><div class="wrap">
+ <div class="sgrid">
+  <div><strong>4+ yrs</strong><span>Consumer insights at NielsenIQ</span></div>
+  <div><strong>5</strong><span>Departments optimized at AZKO</span></div>
+  <div><strong class="x">X%</strong><span>SKUs rationalized</span></div>
+ </div>
+ <p class="note c" style="margin:22px 0 0">X is a figure still to be filled in. Business data on this site is anonymized and indexed.</p>
+</div></section>
+
+<style>
+.step{border-top:1px solid var(--line);padding-top:clamp(40px,6vw,72px);margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
+.step h3{font-size:clamp(28px,3.6vw,40px)}
+.step p{color:var(--mute);margin:14px 0 0}
+.tagline{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin-top:22px}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.src div{background:var(--alt);border-radius:18px;padding:18px}
+.src h4{margin:0 0 8px;font-size:15px;font-weight:600}
+.src ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute);display:grid;gap:6px}
+.fig{background:var(--alt);border-radius:22px;padding:20px}
+#par{width:100%;height:300px;display:block}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
+.big strong{display:block;font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.big span{font-size:14px;color:var(--mute)}
+.heat{display:grid;grid-template-columns:150px repeat(12,minmax(0,1fr));gap:4px;font-size:13px;align-items:center}
+.heat i{display:block;height:30px;border-radius:6px;background:var(--acc)}
+.heat .m{color:var(--mute);text-align:center}
+.heat .r{color:var(--ink);padding-right:6px}
+.recs{display:grid;gap:12px}
+.rec{background:var(--alt);border-radius:22px;padding:22px}
+.rec h4{margin:0 0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.rec p{margin:0;color:var(--mute);font-size:16px}
+.split{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-top:14px;font-size:14px;font-weight:500}
+.split span{display:flex;align-items:center;padding:0 14px;color:#fff}
+.ikea{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}.src{grid-template-columns:minmax(0,1fr)}.heat{grid-template-columns:96px repeat(12,minmax(0,1fr));font-size:11px}.heat .m{font-size:11px}}
+</style>
+<section class="band" id="story"><div class="wrap">
+ <div class="c">
+  <p class="kick">Featured work sample</p>
+  <h2 class="h2">Too many SKUs.<br>Not enough reasons to stay.</h2>
+  <p class="lead">How I reviewed a new suburban store: gather the data, see it on the shelf, look outside the store, then decide what to curate.</p>
+  <span class="tagline">Sample data. Store and figures anonymized.</span>
+ </div>
+
+ <div class="step">
+  <div><h3>Gather.</h3><p>Three kinds of evidence, side by side. Sales data says what sold. The store walk says why. The outside world says what is coming next.</p></div>
+  <div class="src">
+   <div><h4>Inside the data</h4><ul><li>24 months of POS sales</li><li>SKU master and hierarchy</li><li>GMROI and stock days</li></ul></div>
+   <div><h4>On the floor</h4><ul><li>Store walk and shelf photos</li><li>Facings per SKU</li><li>Where shoppers stop and leave</li></ul></div>
+   <div><h4>Outside the store</h4><ul><li>Search interest by season</li><li>Competitor online ranges</li><li>Township and household profile</li></ul></div>
+  </div>
+ </div>
+
+ <div class="step">
+  <div><h3>Observe.</h3><p>The long tail was crowding the shelf. On the walk, near-identical items split the facings, and shoppers compared, hesitated and left with nothing.</p>
+   <div class="big"><div><strong>78%</strong><span>of sales from the top 20% of SKUs</span></div><div><strong>4%</strong><span>of sales from the bottom 40%</span></div></div></div>
+  <div class="fig"><svg id="par" role="img" aria-label="Cumulative share of sales against share of SKUs, rising steeply then flattening"></svg></div>
+ </div>
+
+ <div class="step">
+  <div><h3>Look outside.</h3><p>Demand here moves with the calendar. Rain lifts waterproofing and pumps, the run-up to Lebaran lifts paint, and the dry months lift garden and cooling. A fixed range misses every peak.</p></div>
+  <div class="fig"><div class="heat" id="heat"></div><p class="note" style="margin:12px 0 0">Search interest index by month, darker is higher. Sample values shaped like public search trend data.</p></div>
+ </div>
+
+ <div class="step">
+  <div><h3>Decide.</h3><p>Fewer, better choices on the shelf, a range that changes with the season, and a reason for families to stay longer.</p></div>
+  <div class="recs">
+   <div class="rec"><h4>Curate the long tail</h4><p>Merge near-duplicates, keep one clear choice per need and price tier, and give the freed facings to proven sellers.</p></div>
+   <div class="rec"><h4>Split evergreen from seasonal</h4><p>Hold a stable core all year, and rotate a seasonal zone ahead of each demand peak.</p>
+    <div class="split"><span style="flex:7;background:#1d1d1f">Evergreen core</span><span style="flex:3;background:var(--acc)">Seasonal</span></div>
+    <p class="note" style="margin-top:8px">Proposed share of bays, about 70 to 30.</p></div>
+   <div class="rec"><h4>Learn from IKEA: give people a reason to stay</h4><p>IKEA treats food as part of the visit, not a side business. Its US food lead called the meatballs "the best sofa-seller", and 30% of its food customers came only to eat. Ingka Group says 90% of store visitors interact with an IKEA Food co-worker. For a township store, a small café and weekend family workshops tied to the season can do the same job.</p>
+    <p class="ikea">Sources: <a href="https://dc.fortune.com/2017/04/18/ikea-standalone-restaurant-meatballs" rel="noopener">Fortune, 2017</a> · <a href="https://www.ingka.com/?p=163827" rel="noopener">Ingka Group</a></p></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.cases{background:var(--alt)}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+article{background:var(--card);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
+article small{font-size:14px;font-weight:600;color:var(--acc)}
+article h3{font-size:24px;letter-spacing:-.015em}
+article p{margin:0;color:var(--mute);font-size:16px}
+article ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:grid;gap:4px}
+.res{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.res strong{display:block;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1}
 .res span{font-size:13px;color:var(--mute)}
-.so{font-size:14px;border-left:2px solid var(--sand);padding-left:10px;border-radius:0}
-@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.bento{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band cases" id="cases"><div class="wrap">
- <h2>Three decisions I helped businesses make with data</h2>
- <div class="cgrid" id="cgrid"></div>
+ <div class="c"><p class="kick">Case studies</p><h2 class="h2">Three decisions, made with data.</h2></div>
+ <div class="bento" id="bento"></div>
 </div></section>
 
 <style>
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 0;border-bottom:1px solid var(--line)}
-.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
-.tabs button:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
-.pane{padding-top:24px}
+.tabs{display:inline-flex;background:var(--alt);border-radius:99px;padding:4px;gap:4px;margin-top:28px}
+.tabs button{font:inherit;font-size:15px;min-height:40px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
+.tabs button:focus-visible,.chips button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pane{padding-top:28px;text-align:left}
 .pane[hidden]{display:none}
-.lede{color:var(--mute);max-width:46em;margin:0 0 18px}
-.tag{display:inline-block;font-size:13px;background:var(--panel);color:var(--mute);padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.pane>p{color:var(--mute);max-width:44em;margin:0 0 18px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chips button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.prod{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.prod svg{width:100%;height:96px;background:var(--panel);border-radius:4px}
+.chips button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.prod{background:var(--alt);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.prod svg{width:100%;height:100px;background:var(--card);border-radius:12px}
 .prod b{font-weight:600;font-size:15px;line-height:1.3}
 .prod .m{font-size:13px;color:var(--mute)}
-.prod .st{font-size:12px;font-weight:600;align-self:flex-start;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
-.st.Core{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.st{font-size:12px;font-weight:600;align-self:flex-start;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.st.Core{background:var(--acc);color:#fff;border-color:var(--acc)}
 .st.Delist{border-style:dashed;color:var(--mute)}
-.sum{font-size:14px;color:var(--mute);margin:14px 0 0}
-.vw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
-#vwc{width:100%;height:320px;display:block;background:var(--card);border-radius:6px}
+.vw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+#vwc{width:100%;height:320px;display:block;background:var(--alt);border-radius:18px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.kpis div{background:var(--card);border-radius:6px;padding:12px}
-.kpis strong{display:block;font-size:24px;font-weight:600}
+.kpis div{background:var(--alt);border-radius:16px;padding:14px}
+.kpis strong{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
 .kpis span{font-size:13px;color:var(--mute)}
-.range{grid-column:1/-1;background:var(--acc)!important;color:var(--bg)}
-.range span{color:var(--bg)!important;opacity:.85}
-.bars{display:grid;gap:10px;margin-top:8px}
-.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
-.bar i{display:block;height:22px;border-radius:3px;background:var(--sand)}
-.bar i.lo{background:var(--mute);opacity:.55}
-.bar .t{position:relative;background:var(--panel);border-radius:3px}
-.bar .t::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--base);width:2px;background:var(--ink)}
-.ns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
-.ns ol{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px}
-.ns h3{font-size:18px;margin-bottom:10px}
-@media(max-width:820px){.vw,.ns{grid-template-columns:minmax(0,1fr)}}
+.kpis .range{grid-column:1/-1;background:var(--acc)}
+.kpis .range strong,.kpis .range span{color:#fff}
+@media(max-width:820px){.vw{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band demos" id="demos"><div class="wrap">
- <h2>Work samples you can click through</h2>
+<section class="band" id="samples"><div class="wrap c">
+ <p class="kick">More samples</p><h2 class="h2">Tools I build and use.</h2>
  <div class="tabs" role="tablist">
-  <button role="tab" id="t-cat" aria-controls="p-cat" aria-selected="true">Product catalog</button>
-  <button role="tab" id="t-vw" aria-controls="p-vw" aria-selected="false" tabindex="-1">Van Westendorp pricing</button>
-  <button role="tab" id="t-ns" aria-controls="p-ns" aria-selected="false" tabindex="-1">New store review</button>
+  <button role="tab" id="t-cat" aria-controls="p-cat" aria-selected="true">Range catalog</button>
+  <button role="tab" id="t-vw" aria-controls="p-vw" aria-selected="false" tabindex="-1">Price sensitivity</button>
  </div>
-
  <div class="pane" id="p-cat" role="tabpanel" aria-labelledby="t-cat">
-  <span class="tag">Sample data for illustration</span>
-  <p class="lede">A range catalog grouped by customer decision tree, the kind I automate from master data each month. Filter by need, then see which SKUs are core, under review or delisted.</p>
+  <p>A range catalog grouped by customer decision tree, the kind I generate from master data each month. Sample data.</p>
   <div class="chips" id="cdt"></div>
   <div class="pgrid" id="pgrid"></div>
-  <p class="sum" id="psum"></p>
+  <p class="note" id="psum" style="margin-top:14px"></p>
  </div>
-
  <div class="pane" id="p-vw" role="tabpanel" aria-labelledby="t-vw" hidden>
-  <span class="tag">Sample data for illustration</span>
-  <p class="lede">Van Westendorp price sensitivity for a mid-tier shower head, 300 respondents. Each curve is the share of shoppers who call a price too cheap, cheap, expensive or too expensive. Where they cross gives the acceptable range.</p>
-  <div class="vw">
-   <svg id="vwc" role="img" aria-label="Four price sensitivity curves with their crossing points"></svg>
-   <div class="kpis" id="kpis"></div>
-  </div>
- </div>
-
- <div class="pane" id="p-ns" role="tabpanel" aria-labelledby="t-ns" hidden>
-  <span class="tag">Sample data for illustration, store anonymized</span>
-  <p class="lede">My first review of a new suburban township store: sales per square metre for each department, indexed to the network average of 100. The line marks 100.</p>
-  <div class="ns">
-   <div class="bars" id="bars"></div>
-   <div>
-    <h3>What I recommended</h3>
-    <ol>
-     <li>Move two bays from Lighting to Garden, where demand runs far above space.</li>
-     <li>Add entry-tier bathroom SKUs: the range was priced above what young local families buy.</li>
-     <li>Keep Paint deep and visible: renovation of new houses drives the visit.</li>
-     <li>Re-check in 90 days against the same index.</li>
-    </ol>
-   </div>
-  </div>
+  <p>Van Westendorp price sensitivity for a mid-tier shower head, 300 respondents. Where the four curves cross gives the acceptable range. Sample data.</p>
+  <div class="vw"><svg id="vwc" role="img" aria-label="Four price sensitivity curves with their crossing points"></svg><div class="kpis" id="kpis"></div></div>
  </div>
 </div></section>
 
 <style>
-.tk{background:var(--panel)}
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
-.tgrid h3{font-size:19px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
-.tgrid ul{list-style:none;margin:0;padding:0}
-.tgrid li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tk{background:var(--alt)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.tgrid div{background:var(--card);border-radius:22px;padding:24px}
+.tgrid h3{font-size:20px;margin-bottom:10px}
+.tgrid ul{list-style:none;margin:0;padding:0;color:var(--mute);font-size:15px;display:grid;gap:8px}
 @media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band tk" id="toolkit"><div class="wrap">
- <h2>Toolkit</h2>
+ <div class="c"><p class="kick">Toolkit</p><h2 class="h2">Method, tools, domain.</h2></div>
  <div class="tgrid">
-  <div><h3>Methods</h3><ul><li>SKU productivity and rationalization</li><li>Customer decision trees (CDT)</li><li>Van Westendorp price sensitivity</li><li>Conjoint analysis</li><li>Competitive price monitoring</li></ul></div>
-  <div><h3>Tools</h3><ul><li>Python: automation, scraping, reporting</li><li>Excel and data modelling</li><li>Automated decks with PptxGenJS</li><li>Statistics: BSc, Universitas Indonesia</li><li>Data Science Bootcamp, Algoritma</li></ul></div>
-  <div><h3>Domains</h3><ul><li>Home improvement retail</li><li>FMCG consumer insights</li><li>Category and assortment strategy</li><li>Pricing research</li><li>Executive storytelling</li></ul></div>
+  <div><h3>Methods</h3><ul><li>SKU productivity and rationalization</li><li>Customer decision trees</li><li>Van Westendorp and conjoint</li><li>Competitive price monitoring</li></ul></div>
+  <div><h3>Tools</h3><ul><li>Python automation and scraping</li><li>Excel and data modelling</li><li>Automated decks with PptxGenJS</li><li>BSc Statistics, Universitas Indonesia</li></ul></div>
+  <div><h3>Domains</h3><ul><li>Home improvement retail</li><li>FMCG consumer insights</li><li>Category and assortment strategy</li><li>Executive storytelling</li></ul></div>
  </div>
 </div></section>
 
 <style>
-.ct{background:var(--acc);color:var(--bg)}
-.ct h2{font-size:clamp(30px,4.4vw,48px);max-width:15em}
-.ct p{color:var(--bg);opacity:.85;max-width:34em}
-.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--bg);text-decoration:none;font-weight:600;border-radius:4px}
-.links a:hover,.links a:focus-visible{background:var(--bg);color:var(--acc)}
-footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
+.ct{background:#000;color:#f5f5f7;text-align:center}
+.ct .lead{color:#a1a1a6}
+.ct .cta a{color:#2997ff}
+footer{padding:22px max(5vw,20px);font-size:13px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
 </style>
 <section class="band ct" id="contact"><div class="wrap">
- <h2>Open to RGM and assortment analytics roles in Southeast Asia.</h2>
- <p>Happy to talk about mix, pricing and the shopper decisions behind them.</p>
- <div class="links">
-  <a href="mailto:Samuel.zico.c@gmail.com">Samuel.zico.c@gmail.com</a>
-  <a href="https://www.linkedin.com/in/samuel-zico-christopher/" rel="noopener">LinkedIn profile</a>
- </div>
+ <h2 class="h2">Open to RGM and assortment analytics roles in Southeast Asia.</h2>
+ <p class="lead">Happy to talk about mix, pricing and the shopper decisions behind them.</p>
+ <div class="cta"><a href="mailto:Samuel.zico.c@gmail.com">Samuel.zico.c@gmail.com ›</a><a href="https://www.linkedin.com/in/samuel-zico-christopher/" rel="noopener">LinkedIn ›</a></div>
 </div></section>
-<footer><div class="wrap">Samuel Zico Christopher · Jakarta, Indonesia</div></footer>
+<footer>Samuel Zico C. · Jakarta, Indonesia</footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ns="http://www.w3.org/2000/svg";
 
-const cases=[
- {tag:"Mix management",t:"Cut X% of SKUs while holding category sales",ctx:"Home improvement retailer, five departments from plumbing to ladders.",prob:"Which SKUs earn their shelf space, and which only tie up stock and space?",how:["Scored each SKU on sales, margin and space productivity","Used decision trees to check if shoppers could switch to a kept SKU","Set clear keep, review and delist rules with category teams"],res:[["X%","SKUs delisted"],["X","Sales index, base 100"]],so:"The same logic drives mix and portfolio decisions for an FMCG brand."},
- {tag:"Category management",t:"Built customer decision trees for four categories",ctx:"Plumbing, Bathroom Accessories, PLBM and Ladders.",prob:"How do shoppers choose, so the range and shelf follow their logic?",how:["Mapped the order of shopper choices: need, type, size, price tier","Turned the trees into one product taxonomy for buying and planning","Linked the taxonomy to gap analysis and range reviews"],res:[["4","Category trees built"],["X","Teams using the taxonomy"]],so:"CDTs are the shared language FMCG brands use in retailer category reviews."},
- {tag:"Pricing",t:"Found the price shoppers will accept before launch",ctx:"Consumer insights studies for FMCG clients at NielsenIQ.",prob:"What price range keeps a new product attractive without leaving money on the table?",how:["Ran Van Westendorp studies to find acceptable price ranges","Used conjoint to weigh price against pack and features","Presented clear price recommendations to client leadership"],res:[["X","Pricing studies led"],["4+","Years at NielsenIQ"]],so:"This is the core of price-pack architecture in revenue growth management."}
-];
-document.getElementById("cgrid").innerHTML=cases.map(c=>`<article><small>${esc(c.tag)}</small><h3>${esc(c.t)}</h3><dl><dt>Context</dt><dd>${esc(c.ctx)}</dd><dt>Problem</dt><dd>${esc(c.prob)}</dd><dt>Approach</dt><dd><ul>${c.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></dd></dl><p class="so">${esc(c.so)}</p><div class="res">${c.res.map(r=>`<div><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join("")}</div></article>`).join("");
-
-const rows=[[150,[46,70,38,58,52,64]],[270,[60,40,72,50,66,44]],[390,[52,66,44,70,40,60]]];
-const xs=[34,104,174,316,386,456];
-rows.forEach((r,ri)=>{
- const g=document.getElementById("row"+(ri+1));
- r[1].forEach((h,i)=>{
-  const x=xs[i],w=36,drop=x>280&&i%2===1,hero=(i+ri)%3===0;
-  const rect=document.createElementNS(ns,"rect");
-  [["x",x],["y",r[0]-h],["width",w],["height",h],["rx",3]].forEach(a=>rect.setAttribute(a[0],a[1]));
-  if(drop){rect.setAttribute("fill","none");rect.setAttribute("stroke","var(--mute)");rect.setAttribute("stroke-dasharray","5 4")}
-  else rect.setAttribute("fill",hero?"var(--sand)":"var(--acc)");
-  g.appendChild(rect);
-  if(!drop){const cap=document.createElementNS(ns,"rect");[["x",x+6],["y",r[0]-h+8],["width",w-12],["height",6],["fill","var(--bg)"],["opacity",".7"]].forEach(a=>cap.setAttribute(a[0],a[1]));g.appendChild(cap)}
+const sh=document.getElementById("shelves");
+let g="";
+[130,240,350].forEach((y,ri)=>{
+ g+=`<rect x="170" y="${y}" width="660" height="10" rx="3" fill="#3a3a3c"/>`;
+ const hs=[70,52,84,60,76,48,66,80,56,72,62,58];
+ let x=186;
+ hs.forEach((h,i)=>{
+  const hh=h-(ri*4),w=40,pick=(i===2&&ri===0)||(i===7&&ri===1)||(i===4&&ri===2)||(i===9&&ri===0)||(i===1&&ri===2);
+  g+=`<rect x="${x}" y="${y-hh}" width="${w}" height="${hh}" rx="7" fill="${pick?"url(#pb)":"#48484a"}" opacity="${pick?1:.55}"/>`;
+  if(pick)g+=`<rect x="${x+8}" y="${y-hh+10}" width="${w-16}" height="5" rx="2.5" fill="#fff" opacity=".7"/>`;
+  x+=w+14;
  });
 });
+sh.innerHTML=g;
+
+const cases=[
+ {tag:"Mix management",t:"Cut X% of SKUs while holding category sales",p:"Which SKUs earn their space, and which only tie up stock?",how:["Scored each SKU on sales, margin and space","Checked shopper switching with decision trees","Set keep, review and delist rules"],res:[["X%","SKUs delisted"],["X","Sales index, base 100"]]},
+ {tag:"Category management",t:"Built customer decision trees for four categories",p:"Plumbing, Bathroom Accessories, PLBM and Ladders, mapped the way shoppers choose.",how:["Need, type, size, then price tier","One taxonomy for buying and planning","Linked to gap analysis and range reviews"],res:[["4","Category trees"],["X","Teams using it"]]},
+ {tag:"Pricing",t:"Found the price shoppers accept, before launch",p:"Consumer insights studies for FMCG clients at NielsenIQ.",how:["Van Westendorp for the acceptable range","Conjoint to weigh price against pack","Clear recommendations to client leaders"],res:[["X","Pricing studies"],["4+","Years at NielsenIQ"]]}
+];
+document.getElementById("bento").innerHTML=cases.map(c=>`<article><small>${esc(c.tag)}</small><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p><ul>${c.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><div class="res">${c.res.map(r=>`<div><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join("")}</div></article>`).join("");
+
+const par=document.getElementById("par");
+const pp=[[0,0],[.05,.33],[.1,.52],[.2,.78],[.4,.91],[.6,.96],[.8,.99],[1,1]];
+function drawPar(){
+ const W=par.clientWidth,H=par.clientHeight;if(!W)return;
+ const m={l:44,r:12,t:12,b:34},X=v=>m.l+v*(W-m.l-m.r),Y=v=>m.t+(1-v)*(H-m.t-m.b);
+ let s="";
+ [0,.5,1].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v*100}%</text>`);
+ [0,.2,.6,1].forEach(v=>s+=`<text x="${X(v)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${v*100}%</text>`);
+ s+=`<rect x="${X(.6)}" y="${m.t}" width="${X(1)-X(.6)}" height="${H-m.t-m.b}" fill="var(--mute)" opacity=".1" rx="6"/>`;
+ s+=`<text x="${(X(.6)+X(1))/2}" y="${Y(.5)}" text-anchor="middle" font-size="12" fill="var(--mute)">long tail</text>`;
+ let d=`M${X(0)} ${Y(0)}`;
+ for(let i=0;i<pp.length-1;i++){const a=pp[Math.max(i-1,0)],b=pp[i],c=pp[i+1],e=pp[Math.min(i+2,pp.length-1)];d+=` C${X(b[0]+(c[0]-a[0])/6)} ${Y(b[1]+(c[1]-a[1])/6)} ${X(c[0]-(e[0]-b[0])/6)} ${Y(c[1]-(e[1]-b[1])/6)} ${X(c[0])} ${Y(c[1])}`}
+ s+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>`;
+ s+=`<circle cx="${X(.2)}" cy="${Y(.78)}" r="5" fill="var(--acc)"/><text x="${X(.2)+10}" y="${Y(.78)+18}" font-size="12" fill="var(--ink)">20% of SKUs, 78% of sales</text>`;
+ s+=`<text x="${W-m.r}" y="${H-0}" text-anchor="end" font-size="12" fill="var(--mute)">share of SKUs</text>`;
+ par.innerHTML=s;
+}
+const ro1=new ResizeObserver(drawPar);ro1.observe(par);
+
+const mons="JFMAMJJASOND".split("");
+const rows=[["Waterproofing, pumps",[90,85,60,40,25,15,10,10,20,45,75,95]],["Paint, renovation",[55,90,95,50,35,30,35,40,45,50,55,70]],["Garden, outdoor",[25,25,35,50,70,85,95,90,75,50,30,25]],["Fans, cooling",[30,35,50,70,85,90,85,80,85,75,45,30]]];
+document.getElementById("heat").innerHTML=`<span></span>${mons.map(m=>`<span class="m">${m}</span>`).join("")}`+rows.map(r=>`<span class="r">${r[0]}</span>${r[1].map((v,i)=>`<i style="opacity:${(.08+v/100*.92).toFixed(2)}" title="${r[0]}, ${mons[i]}: ${v}"></i>`).join("")}`).join("");
 
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function show(t){tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!on});if(t.id==="t-vw")drawVW()}
@@ -245,53 +298,43 @@ const prods=[
  ["Pull-out kitchen mixer","Kitchen","Brand C","Premium",1490,"Core",108],["Swivel kitchen tap","Kitchen","Brand B","Entry",189,"Core",132],["Wall kitchen tap","Kitchen","Brand A","Mid",329,"Review",74],["Twin-handle kitchen mixer","Kitchen","Brand B","Mid",449,"Delist",33],
  ["Rain shower set","Shower","Brand C","Premium",2390,"Core",96],["Hand shower, 3 modes","Shower","Brand B","Entry",129,"Core",152],["Shower column with mixer","Shower","Brand A","Mid",1190,"Review",68],["Bidet spray","Shower","Brand B","Entry",89,"Core",165]
 ];
-const icon=c=>c==="Basin"?'<path d="M60 70h80v8H60z" fill="var(--acc)"/><path d="M95 70V36h26v10h-16v24z" fill="var(--sand)"/><path d="M60 78q40 22 80 0" fill="none" stroke="var(--acc)" stroke-width="3"/>':c==="Kitchen"?'<path d="M92 80V30q0-10 10-10h20q10 0 10 10v14h-8V30h-24v50z" fill="var(--sand)"/><rect x="80" y="78" width="32" height="8" fill="var(--acc)"/>':'<circle cx="100" cy="36" r="16" fill="var(--sand)"/><rect x="96" y="52" width="8" height="32" fill="var(--acc)"/><g fill="var(--acc)" opacity=".5"><circle cx="92" cy="60" r="2"/><circle cx="108" cy="64" r="2"/><circle cx="100" cy="68" r="2"/></g>';
+const icon=c=>c==="Basin"?'<path d="M60 70h80v8H60z" fill="var(--mute)"/><path d="M95 70V36h26v10h-16v24z" fill="var(--acc)"/><path d="M60 78q40 22 80 0" fill="none" stroke="var(--mute)" stroke-width="3"/>':c==="Kitchen"?'<path d="M92 80V30q0-10 10-10h20q10 0 10 10v14h-8V30h-24v50z" fill="var(--acc)"/><rect x="80" y="78" width="32" height="8" rx="2" fill="var(--mute)"/>':'<circle cx="100" cy="36" r="16" fill="var(--acc)"/><rect x="96" y="52" width="8" height="32" rx="2" fill="var(--mute)"/>';
 let cdt="All";
 const chipsEl=document.getElementById("cdt");
-chipsEl.innerHTML=["All","Basin","Kitchen","Shower"].map(c=>`<button type="button" aria-pressed="${c==="All"}" data-c="${c}">${c==="All"?"All faucets":c+" faucets"}</button>`).join("");
+chipsEl.innerHTML=["All","Basin","Kitchen","Shower"].map(c=>`<button type="button" aria-pressed="${c==="All"}" data-c="${c}">${c==="All"?"All faucets":c}</button>`).join("");
 function renderCat(){
  const list=prods.filter(p=>cdt==="All"||p[1]===cdt);
  document.getElementById("pgrid").innerHTML=list.map(p=>`<div class="prod"><svg viewBox="0 0 200 100" aria-hidden="true">${icon(p[1])}</svg><b>${esc(p[0])}</b><span class="m">${esc(p[2])} · ${esc(p[3])} · Rp ${p[4].toLocaleString("id-ID")}k</span><span class="m">Rate of sale index ${p[6]}</span><span class="st ${p[5]}">${p[5]}</span></div>`).join("");
  const n=s=>list.filter(p=>p[5]===s).length;
- document.getElementById("psum").textContent=`${list.length} SKUs shown: ${n("Core")} core, ${n("Review")} under review, ${n("Delist")} to delist.`;
+ document.getElementById("psum").textContent=`${list.length} SKUs: ${n("Core")} core, ${n("Review")} under review, ${n("Delist")} to delist.`;
  chipsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cdt));
 }
 chipsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cdt=b.dataset.c;renderCat()}});
 renderCat();
 
 const L=(p,m,s)=>1/(1+Math.exp(-(p-m)/s));
-const curves=[
- {n:"Too cheap",f:p=>1-L(p,55,9),c:"var(--mute)",d:"5 4"},
- {n:"Cheap",f:p=>1-L(p,80,12),c:"var(--acc)",d:""},
- {n:"Expensive",f:p=>L(p,105,12),c:"var(--sand)",d:""},
- {n:"Too expensive",f:p=>L(p,135,12),c:"var(--sand)",d:"5 4"}
-];
-const cross=(f,g)=>{for(let p=30;p<180;p+=0.1){if((f(p)-g(p))*(f(p+0.1)-g(p+0.1))<=0)return p}return null};
+const curves=[{n:"Too cheap",f:p=>1-L(p,55,9),c:"var(--mute)",d:"5 4"},{n:"Cheap",f:p=>1-L(p,80,12),c:"var(--ink)",d:""},{n:"Expensive",f:p=>L(p,105,12),c:"var(--acc)",d:""},{n:"Too expensive",f:p=>L(p,135,12),c:"var(--acc)",d:"5 4"}];
+const cross=(f,h)=>{for(let p=30;p<180;p+=0.1){if((f(p)-h(p))*(f(p+0.1)-h(p+0.1))<=0)return p}return 0};
 const tc=curves[0].f,ch=curves[1].f,ex=curves[2].f,te=curves[3].f;
 const pts={PMC:cross(tc,p=>1-ch(p)),OPP:cross(tc,te),IPP:cross(ch,ex),PME:cross(te,p=>1-ex(p))};
 const rp=v=>"Rp "+Math.round(v)+"k";
-document.getElementById("kpis").innerHTML=`<div class="range"><strong>${rp(pts.PMC)} to ${rp(pts.PME)}</strong><span>Acceptable price range</span></div><div><strong>${rp(pts.OPP)}</strong><span>Optimal price point</span></div><div><strong>${rp(pts.IPP)}</strong><span>Indifference price point</span></div><div><strong>${rp(pts.PMC)}</strong><span>Floor: below this, quality is doubted</span></div><div><strong>${rp(pts.PME)}</strong><span>Ceiling: above this, too pricey</span></div>`;
+document.getElementById("kpis").innerHTML=`<div class="range"><strong>${rp(pts.PMC)} to ${rp(pts.PME)}</strong><span>Acceptable price range</span></div><div><strong>${rp(pts.OPP)}</strong><span>Optimal price point</span></div><div><strong>${rp(pts.IPP)}</strong><span>Indifference price point</span></div>`;
 const svg=document.getElementById("vwc");
 function drawVW(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
- const m={l:40,r:12,t:16,b:66},x0=30,x1=180;
+ const m={l:44,r:14,t:16,b:66},x0=30,x1=180;
  const X=p=>m.l+(p-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(1-v)*(H-m.t-m.b);
  let s=`<g font-size="12" fill="var(--mute)">`;
- [0,.5,1].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`);
+ [0,.5,1].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`);
  const step=W<480?50:25;
  for(let p=50;p<=175;p+=step)s+=`<text x="${X(p)}" y="${H-m.b+16}" text-anchor="middle">${p}k</text>`;
- s+=`</g>`;
+ s+=`</g><rect x="${X(pts.PMC)}" y="${m.t}" width="${X(pts.PME)-X(pts.PMC)}" height="${H-m.t-m.b}" fill="var(--acc)" opacity=".08"/>`;
  curves.forEach(c=>{let d="";for(let p=x0;p<=x1;p+=1)d+=(p===x0?"M":"L")+X(p).toFixed(1)+" "+Y(c.f(p)).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="2.5" stroke-dasharray="${c.d}"/>`});
- s+=`<rect x="${X(pts.PMC)}" y="${m.t}" width="${X(pts.PME)-X(pts.PMC)}" height="${H-m.t-m.b}" fill="var(--sand)" opacity=".12"/>`;
- [["OPP",pts.OPP,tc],["IPP",pts.IPP,ch]].forEach(q=>s+=`<circle cx="${X(q[1])}" cy="${Y(q[2](q[1]))}" r="4.5" fill="var(--ink)"/>`);
- const lg=curves.map((c,i)=>{const lx=m.l+(i%2)*(W-m.l)/2,ly=H-30+(i>1?18:0);return `<line x1="${lx}" x2="${lx+22}" y1="${ly}" y2="${ly}" stroke="${c.c}" stroke-width="2.5" stroke-dasharray="${c.d}"/><text x="${lx+28}" y="${ly+4}" font-size="12" fill="var(--ink)">${c.n}</text>`}).join("");
- svg.innerHTML=s+lg;
+ [[pts.OPP,tc],[pts.IPP,ch]].forEach(q=>s+=`<circle cx="${X(q[0])}" cy="${Y(q[1](q[0]))}" r="4.5" fill="var(--ink)"/>`);
+ s+=curves.map((c,i)=>{const lx=m.l+(i%2)*(W-m.l)/2,ly=H-30+(i>1?18:0);return `<line x1="${lx}" x2="${lx+22}" y1="${ly}" y2="${ly}" stroke="${c.c}" stroke-width="2.5" stroke-dasharray="${c.d}"/><text x="${lx+28}" y="${ly+4}" font-size="12" fill="var(--ink)">${c.n}</text>`}).join("");
+ svg.innerHTML=s;
 }
-const ro=new ResizeObserver(drawVW);ro.observe(svg);
-
-const depts=[["Garden",138],["Paint",121],["Plumbing",104],["Tools",96],["Bathroom",72],["Lighting",64]];
-const max=150;
-document.getElementById("bars").innerHTML=depts.map(d=>`<div class="bar"><span>${d[0]}</span><span class="t" style="--base:${100/max*100}%"><i class="${d[1]<100?"lo":""}" style="width:${d[1]/max*100}%"></i></span><b>${d[1]}</b></div>`).join("");
+const ro2=new ResizeObserver(drawVW);ro2.observe(svg);
 }
 </script>
 </body>
