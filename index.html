@@ -1,0 +1,165 @@
+TEST_PASTE<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zico portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for an assortment and pricing analyst. It shows a positioning headline, key figures, three case studies on SKU rationalization, customer decision trees and pricing research, a toolkit and contact details. Clean white and black layout with a vermilion retail shelf illustration, like a consulting-style personal CV site.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ece8);--mute:light-dark(#555,#b9aea8);--line:light-dark(#e4e4e4,#2c2320);--red:#ff4a1c;--panel:light-dark(#f6f5f3,#1b1411)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.x{color:var(--red);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:10px 2px}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+</style>
+<nav><div class="wrap"><b>Zico Christopher</b><a href="#cases">Case studies</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,60px)}
+.hero p{font-size:17px;color:var(--mute);max-width:34em;margin:18px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.figs div{border-top:3px solid var(--ink);padding-top:10px}
+.figs strong{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:clamp(32px,4vw,44px);line-height:1}
+.figs span{font-size:14px;color:var(--mute)}
+.shelf{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="wrap">
+ <div>
+  <h1>Assortment and pricing analyst who has worked both sides of the shelf.</h1>
+  <p>Four years reading the shopper for brands at NielsenIQ. Now deciding what earns a place on the shelf as Assortment Optimization Strategist at AZKO, part of Kawan Lama Group. I build the decision systems behind category growth.</p>
+  <div class="figs">
+   <div><strong>4+ yrs</strong><span>Consumer insights, NielsenIQ</span></div>
+   <div><strong>5</strong><span>Departments optimized at AZKO</span></div>
+   <div><strong class="x">X%</strong><span>SKUs rationalized</span></div>
+  </div>
+  <p class="note">X marks a figure still to be filled in. All business data on this page is anonymized and indexed.</p>
+ </div>
+ <svg class="shelf" viewBox="0 0 560 440" role="img" aria-labelledby="st">
+  <title id="st">A retail shelf seen from the supplier side and the retailer side</title>
+  <rect x="0" y="0" width="560" height="440" fill="var(--panel)"/>
+  <rect x="279" y="20" width="2" height="400" fill="var(--ink)" opacity=".25"/>
+  <text x="140" y="44" text-anchor="middle" font-size="15" fill="var(--mute)">Supplier view</text>
+  <text x="420" y="44" text-anchor="middle" font-size="15" fill="var(--mute)">Retailer view</text>
+  <g fill="var(--ink)">
+   <rect x="20" y="150" width="520" height="8"/><rect x="20" y="270" width="520" height="8"/><rect x="20" y="390" width="520" height="8"/>
+  </g>
+  <g id="row1"></g><g id="row2"></g><g id="row3"></g>
+  <text x="420" y="425" text-anchor="middle" font-size="13" fill="var(--mute)">Dashed: delisted SKUs</text>
+ </svg>
+</div></header>
+
+<style>
+.cases{background:var(--panel)}
+.cases h2{font-size:clamp(32px,4.4vw,48px);max-width:18em}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+article{background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:12px}
+article small{font-size:13px;color:var(--red);font-weight:600}
+article h3{font-size:28px}
+article dl{margin:0;display:grid;gap:10px}
+article dt{font-size:13px;color:var(--mute)}
+article dd{margin:0;font-size:15px}
+article ul{margin:0;padding-left:18px;font-size:15px}
+.res{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.res strong{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:32px;line-height:1;color:var(--red)}
+.res span{font-size:13px;color:var(--mute)}
+.so{font-size:14px;border-left:3px solid var(--ink);padding-left:10px}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cases" id="cases"><div class="wrap">
+ <h2>Three decisions I helped businesses make with data</h2>
+ <div class="cgrid" id="cgrid"></div>
+</div></section>
+
+<style>
+.tk h2{font-size:clamp(32px,4.4vw,48px)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.tgrid h3{font-size:22px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.tgrid ul{list-style:none;margin:0;padding:0}
+.tgrid li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tk" id="toolkit"><div class="wrap">
+ <h2>Toolkit</h2>
+ <div class="tgrid">
+  <div><h3>Methods</h3><ul><li>SKU productivity and rationalization</li><li>Customer decision trees (CDT)</li><li>Van Westendorp price sensitivity</li><li>Conjoint analysis</li><li>Competitive price monitoring</li></ul></div>
+  <div><h3>Tools</h3><ul><li>Python: automation, scraping, reporting</li><li>Excel and data modelling</li><li>Automated decks with PptxGenJS</li><li>Statistics: BSc, Universitas Indonesia</li><li>Data Science Bootcamp, Algoritma</li></ul></div>
+  <div><h3>Domains</h3><ul><li>Home improvement retail</li><li>FMCG consumer insights</li><li>Category and assortment strategy</li><li>Pricing research</li><li>Executive storytelling</li></ul></div>
+ </div>
+</div></section>
+
+<style>
+.ct{background:var(--ink);color:var(--bg)}
+.ct h2{font-size:clamp(32px,5vw,56px);max-width:14em}
+.ct p{color:var(--bg);opacity:.8;max-width:34em}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.links a,.links span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--bg);text-decoration:none;font-weight:600}
+.links a:hover,.links a:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+ <h2>Open to RGM and assortment analytics roles in Southeast Asia.</h2>
+ <p>Happy to talk about mix, pricing and the shopper decisions behind them.</p>
+ <div class="links">
+  <span>email@yourdomain.com</span>
+  <a href="https://www.linkedin.com/" rel="noopener">LinkedIn profile</a>
+ </div>
+ <p class="note" style="color:inherit">Email and LinkedIn link are sample placeholders.</p>
+</div></section>
+<footer><div class="wrap">Samuel Zico Christopher · Jakarta, Indonesia</div></footer>
+
+<script>
+{
+const cases=[
+ {tag:"Mix management",t:"Cut X% of SKUs while holding category sales",ctx:"Home improvement retailer, five departments from plumbing to ladders.",prob:"Which SKUs earn their shelf space, and which only tie up stock and space?",how:["Scored each SKU on sales, margin and space productivity","Used decision trees to check if shoppers could switch to a kept SKU","Set clear keep, review and delist rules with category teams"],res:[["X%","SKUs delisted"],["X","Sales index, base 100"]],so:"The same logic drives mix and portfolio decisions for an FMCG brand."},
+ {tag:"Category management",t:"Built customer decision trees for four categories",ctx:"Plumbing, Bathroom Accessories, PLBM and Ladders.",prob:"How do shoppers choose, so the range and shelf follow their logic?",how:["Mapped the order of shopper choices: need, type, size, price tier","Turned the trees into one product taxonomy for buying and planning","Linked the taxonomy to gap analysis and range reviews"],res:[["4","Category trees built"],["X","Teams using the taxonomy"]],so:"CDTs are the shared language FMCG brands use in retailer category reviews."},
+ {tag:"Pricing",t:"Found the price shoppers will accept before launch",ctx:"Consumer insights studies for FMCG clients at NielsenIQ.",prob:"What price range keeps a new product attractive without leaving money on the table?",how:["Ran Van Westendorp studies to find acceptable price ranges","Used conjoint to weigh price against pack and features","Presented clear price recommendations to client leadership"],res:[["X","Pricing studies led"],["4+","Years at NielsenIQ"]],so:"This is the core of price-pack architecture in revenue growth management."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("cgrid").innerHTML=cases.map(c=>`<article><small>${esc(c.tag)}</small><h3>${esc(c.t)}</h3><dl><dt>Context</dt><dd>${esc(c.ctx)}</dd><dt>Problem</dt><dd>${esc(c.prob)}</dd><dt>Approach</dt><dd><ul>${c.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></dd></dl><p class="so">${esc(c.so)}</p><div class="res">${c.res.map(r=>`<div><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join("")}</div></article>`).join("");
+
+const rows=[[150,[46,70,38,58,52,64]],[270,[60,40,72,50,66,44]],[390,[52,66,44,70,40,60]]];
+const ns="http://www.w3.org/2000/svg";
+rows.forEach((r,ri)=>{
+ const g=document.getElementById("row"+(ri+1));
+ const xs=[34,104,174,316,386,456];
+ r[1].forEach((h,i)=>{
+  const x=xs[i];
+  const right=x>280;
+  const w=36;
+  const rect=document.createElementNS(ns,"rect");
+  rect.setAttribute("x",x);rect.setAttribute("y",r[0]-h);rect.setAttribute("width",w);rect.setAttribute("height",h);rect.setAttribute("rx",3);
+  const hero=(i+ri)%3===0;
+  const drop=right&&i%2===1;
+  if(drop){rect.setAttribute("fill","none");rect.setAttribute("stroke","var(--mute)");rect.setAttribute("stroke-dasharray","5 4")}
+  else rect.setAttribute("fill",hero?"#ff4a1c":"var(--ink)");
+  if(!drop&&!hero)rect.setAttribute("opacity",".85");
+  g.appendChild(rect);
+  if(!drop){const cap=document.createElementNS(ns,"rect");cap.setAttribute("x",x+6);cap.setAttribute("y",r[0]-h+8);cap.setAttribute("width",w-12);cap.setAttribute("height",6);cap.setAttribute("fill","var(--bg)");cap.setAttribute("opacity",".7");g.appendChild(cap)}
+ });
+});
+}
+</script>
+</body>
+</html>
